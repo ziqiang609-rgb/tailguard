@@ -1,0 +1,19 @@
+# Render Blueprint: zero-dependency Python web service.
+# Set COINGECKO_API_KEY (and optionally COINGECKO_API_TIER=pro,
+# SOLANA_RPC_URL) in the Render dashboard — never commit the key.
+# Without a key the app serves the labelled sample report.
+services:
+  - type: web
+    name: tailguard
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python3 app.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: COINGECKO_API_TIER
+        value: pro
+      - key: COINGECKO_API_KEY
+        sync: false
