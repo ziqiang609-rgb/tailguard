@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailGuard — Solana long-tail holdings risk agent</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>🛡️ TailGuard</h1>
+  <p class="tagline">Paste a Solana wallet. TailGuard reviews every long-tail token you hold
+     with CoinGecko onchain data and flags the ones that can hurt you — with receipts.</p>
+</header>
+
+<div id="sample-banner" class="banner" hidden>
+  ⚠️ <strong>Sample data mode:</strong> the tokens and numbers below are fictional demo data,
+  not real market data. Add a CoinGecko API key to <code>.env</code> for live reports.
+</div>
+
+<form id="report-form">
+  <input id="wallet" type="text" placeholder="Solana wallet address (e.g. 7xKz…)"
+         autocomplete="off" spellcheck="false">
+  <button type="submit">Run risk report</button>
+  <button type="button" id="demo-btn" class="secondary">Try sample report</button>
+</form>
+<p id="status" role="status"></p>
+
+<section id="summary" hidden></section>
+<section id="tokens"></section>
+
+<footer>
+  <p>Market and security data provided by
+     <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>.</p>
+  <p class="muted">Risk screening only — not financial advice. TailGuard is read-only:
+     it never trades, signs, or custodies funds.</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
